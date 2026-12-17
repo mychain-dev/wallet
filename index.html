@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Identity wallet</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  #keys { padding:0; list-style:none }
+  #keys li { border-bottom:1px solid #d7e0e4; padding:.75rem 0 }
+  #keys code { display:block; overflow-wrap:anywhere; margin-bottom:.4rem }
+  #keys button { margin-left:.75rem }
+  #cards, #status { overflow-wrap:anywhere }
+  fieldset { min-width:0; margin:1rem 0; border:1px solid #a5b4be; border-radius:.5rem }
+  legend { font-weight:600 }
+  fieldset label:not([hidden]) { display:block; margin:.7rem 0 }
+  fieldset p { font:13px/1.4 monospace }
+  fieldset select, fieldset input:not([type=checkbox]) { box-sizing:border-box; width:100%; padding:.4rem }
+  #cards button { padding:.5rem 1rem }
+</style>
+<body style="font:15px system-ui;margin:0">
+<mychain-identity-wallet id="identity" hidden></mychain-identity-wallet>
+<div id="tools" style="max-width:36rem;margin:2rem auto;padding:0 1rem" hidden>
+<button id="back" hidden>← Identity wallet</button>
+<h1>Wallet settings</h1>
+<button id="manage">Chain deployments</button>
+<mychain-deployments id="deployments" hidden></mychain-deployments>
+<p>Keys held in this browser. Private keys never leave this page.</p>
+<ul id="keys"></ul>
+<mychain-key-protection id="protection">Protection for new and imported keys</mychain-key-protection>
+<p><button id="gen">Generate</button> <input id="pk" placeholder="private key (0x...)" type="password"> <button id="imp">Import</button> <span id="status" role="status"></span></p>
+<div id="import-form" hidden style="border:1px solid #888;padding:.5rem 1rem;margin:1rem 0"><b>Import request</b>
+<p>An app asks this wallet to import a key. Type it here; the app never sees it.</p>
+<p><input id="import-pk" placeholder="private key (0x...)" type="password"> <button id="import-ok">Import</button> <button id="import-cancel">Cancel</button></p><p id="import-error" role="alert" style="color:#b00"></p></div>
+<div id="cards"></div>
+<mychain-service-setup id="setup"></mychain-service-setup>
+<details id="access">
+  <summary>Hosted chain access</summary>
+  <fieldset><legend>Signing identity</legend>
+    <label>Trusted chain URI<input id="access-uri" placeholder="https://host/chains/id"></label>
+    <label>Wallet key<select id="access-signer"></select></label>
+    <label>Member or session key<input id="access-key" placeholder="0x…"></label>
+  </fieldset>
+  <fieldset><legend>Sessions</legend>
+    <button data-action="list">List sessions</button> <button data-action="revoke">Revoke session</button>
+  </fieldset>
+  <fieldset><legend>KeyGroup</legend>
+    <label>Group contract<input id="access-group" placeholder="admins or 0x…"></label>
+    <button data-action="members">List members</button> <button data-action="add">Add member</button> <button data-action="remove">Remove member</button>
+  </fieldset>
+  <pre id="access-result" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</details>
+<section id="explorer" hidden><h2>Chains</h2><ul id="chains"></ul>
+<p><code id="watching"></code></p>
+<table style="font-size:13px"><thead><tr><th>block</th><th>tx</th><th>from</th><th>to</th><th>function</th><th>status</th></tr></thead><tbody id="blocks"></tbody></table></section>
+</div>
+<script type="module" src="/main.js"></script>
