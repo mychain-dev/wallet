@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "wallets": [
+    { "name": "MyChain Wallet", "url": "https://wallet.mychain.dev/" },
+    { "name": "Local wallet", "url": "http://localhost:5181/" }
+  ]
+}
